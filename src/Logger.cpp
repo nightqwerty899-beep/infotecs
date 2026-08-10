@@ -22,8 +22,7 @@ std::string toString(LogLevel level) {
 
 bool fromString(const std::string& text, LogLevel& outLevel) {
     std::string upper = text;
-    std::transform(upper.begin(), upper.end(), upper.begin(),
-                    [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+    std::transform(upper.begin(), upper.end(), upper.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 
     if (upper == "INFO") {
         outLevel = LogLevel::Info;

@@ -24,8 +24,7 @@ struct LogEntry {
 };
 
 void printUsage(const char* programName) {
-    std::cerr << "Использование: " << programName
-              << " <файл журнала> [уровень по умолчанию: INFO|WARNING|ERROR]\n";
+    std::cerr << "Использование: " << programName << " <файл журнала> [уровень по умолчанию: INFO|WARNING|ERROR]\n";
 }
 
 // Разбирает строку, введённую пользователем, на уровень важности (если указан)
@@ -93,10 +92,8 @@ int main(int argc, char** argv) {
         }
     });
 
-    std::cout << "Журнал: " << logFilename
-              << " | уровень по умолчанию: " << logger::toString(log->getDefaultLevel()) << '\n';
-    std::cout << "Введите сообщение (можно начать с INFO/WARNING/ERROR), "
-                 "или 'exit' для выхода.\n";
+    std::cout << "Журнал: " << logFilename << " | уровень по умолчанию: " << logger::toString(log->getDefaultLevel()) << '\n';
+    std::cout << "Введите сообщение (можно начать с INFO/WARNING/ERROR), " "или 'exit' для выхода.\n";
 
     std::string line;
     while (!writerFailed && std::getline(std::cin, line)) {
